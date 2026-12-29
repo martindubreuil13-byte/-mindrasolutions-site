@@ -5,8 +5,9 @@ import Reveal from "@/components/home/Reveal";
 import { CONTAINER, SECTION_Y, Eyebrow, Arrow, External } from "@/components/home/primitives";
 import ping from "@/assets/products/ping-live.jpg";
 import alpa from "@/assets/products/alpa-live.jpg";
+import nest from "@/assets/products/nest-live.jpg";
 
-const SHOTS = { ping, alpa } as const;
+const SHOTS = { ping, alpa, nest } as const;
 
 function Status({ children, marker }: { children: React.ReactNode; marker: "live" | "development" | "concept" }) {
   /* Shape and word carry the status, not colour: filled, open, dashed. */
@@ -22,7 +23,7 @@ function Status({ children, marker }: { children: React.ReactNode; marker: "live
   );
 }
 
-/* Section 05 · Products. Carbon ground. The two live products lead, each in
+/* Section 05 · Products. Carbon ground. The three live products lead, each in
    a large framed plate showing the product's own, real interface (captured from
    the live sites, nothing mocked), alternating sides down the page. Products still in
    development or concept are listed plainly below, with no launch CTA. */
@@ -53,7 +54,7 @@ export default function ProductsSection() {
           </Reveal>
         </div>
 
-        {/* Live: PING and ALPA. Large, alternating showcases. The screenshots are
+        {/* Live: PING, ALPA and NEST. Large, alternating showcases. The screenshots are
             the products' own live pages, framed, never animated to suggest
             behaviour; the frame is drawn open and the image settles into it. */}
         <div className="mt-20 flex flex-col gap-28 md:mt-28 md:gap-40">
@@ -101,9 +102,16 @@ export default function ProductsSection() {
                     {String(i + 1).padStart(2, "0")} / {String(c.live.length).padStart(2, "0")}
                   </p>
                   <div className="rv flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3" style={{ "--i": 3 } as CSSProperties}>
-                    <h3 className="m-0 font-display text-[clamp(2.75rem,1.8rem+3vw,4.5rem)] font-normal leading-none tracking-[-0.02em]">
-                      {p.name}
-                    </h3>
+                    <div>
+                      <h3 className="m-0 font-display text-[clamp(2.75rem,1.8rem+3vw,4.5rem)] font-normal leading-none tracking-[-0.02em]">
+                        {p.name}
+                      </h3>
+                      {"nameSub" in p && p.nameSub && (
+                        <p className="m-0 mt-1 font-text text-[0.8125rem] font-semibold uppercase leading-[1.3] tracking-[0.12em] text-mineral/60">
+                          {p.nameSub}
+                        </p>
+                      )}
+                    </div>
                     <Status marker="live">{p.status}</Status>
                   </div>
                   <p className="rv m-0 mt-6 max-w-[28rem] font-display text-[1.25rem] font-normal leading-[1.3] tracking-[-0.01em] md:text-[1.375rem]" style={{ "--i": 4 } as CSSProperties}>

@@ -1,7 +1,7 @@
 /* Public homepage content: one source of truth for all seven sections.
    Positioning: Brand Identity & Experience Playbook V1.0.
    Product statuses follow the playbook’s accuracy checklist:
-   PING and ALPA live · AURA in development · NEXA future concept ·
+   PING, ALPA and NEST live · AURA in development · NEXA future concept ·
    Business Architecture an existing human-led service · ALGA and AXIA not promoted. */
 
 export const site = {
@@ -16,6 +16,7 @@ export const site = {
 export const links = {
   ping:    "https://ping.mindrasolutions.com/",
   alpa:    "https://alpa.mindrasolutions.com/",
+  nest:    "https://nest.mindrasolutions.com/",
   contact: `mailto:${site.email}?subject=${encodeURIComponent("Talking about my business")}`,
   modernBusinessArchitect: "https://modernbusinessarchitect.com",
 } as const;
@@ -83,7 +84,7 @@ export type Availability = "live" | "development";
 export const capabilities = {
   label:    "Capabilities",
   headline: "Capabilities that once required scale.",
-  intro:    "Four things a smaller business can now do. Each one says plainly where it stands today, and whether it is software or human-led service.",
+  intro:    "Five things a smaller business can now do. Each one says plainly where it stands today, and whether it is software or human-led service.",
   legend: [
     { marker: "live" as Availability,        label: "Available today" },
     { marker: "development" as Availability, label: "In development" },
@@ -121,6 +122,14 @@ export const capabilities = {
       via:    "Business Architecture",
       kind:   "Human-led service",
     },
+    {
+      title: "Run your business with less administrative work",
+      text:  "Manage rooms, rates, availability, and direct bookings in one workspace — without the complexity of enterprise hotel software.",
+      availability: "live" as Availability,
+      status: "Available today",
+      via:    "NEST",
+      kind:   "Software",
+    },
   ],
 } as const;
 
@@ -128,7 +137,7 @@ export const capabilities = {
 export const products = {
   label:    "Products",
   headline: "Intelligence, already at work.",
-  intro:    "PING and ALPA are available today. Open them, try them, and judge for yourself. Everything still being built is labeled that way, below.",
+  intro:    "PING, ALPA and NEST are available today. Open them, try them, and judge for yourself. Everything still being built is labeled that way, below.",
   live: [
     {
       id:     "ping",
@@ -149,6 +158,17 @@ export const products = {
       cta:    { label: "Open ALPA", href: links.alpa },
       caption: "ALPA’s own demonstration view, sample data.",
       alt:    "The ALPA landing page with a demonstration panel listing sample architecture firms in Toronto.",
+    },
+    {
+      id:     "nest",
+      name:   "NEST",
+      nameSub: "by MINDRA",
+      status: "Live",
+      line:   "Intelligent hospitality. Naturally simple.",
+      text:   "Designed for independent hotels, villas and guesthouses. Manage rooms, rates, availability and direct bookings in one beautiful, easy-to-use workspace, without the complexity of enterprise hotel software.",
+      cta:    { label: "Open NEST", href: links.nest },
+      caption: "NEST’s live demonstration property; fictional hotel.",
+      alt:    "The NEST guest booking page for Palm & Tide — a fictional showcase property in Koh Samui, Thailand — showing a tropical resort header image, a Check availability form with check-in and check-out date fields and guest count selectors, and room photos below.",
     },
   ],
   earlier: {
@@ -226,6 +246,7 @@ export const footer = {
   products: [
     { label: "PING", href: links.ping },
     { label: "ALPA", href: links.alpa },
+    { label: "NEST", href: links.nest },
   ],
   contactLabel: "Contact",
   contact: { label: site.email, href: `mailto:${site.email}` },
